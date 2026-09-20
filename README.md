@@ -8,6 +8,7 @@ Supports scoring a single resume in detail, or **batch-scoring multiple
 resumes** against one job description with a ranked comparison table.
 
 **Live demo:** [ATS Resume Scorer App](https://ats-resume-scorer-shivampanday.streamlit.app/)
+
 **Video walkthroughs:**
 - [ATS Score Calculator and Resume Prediction using NLP](https://www.youtube.com/watch?v=EfwQTRSCS3k)
 - [CV and Resume Parsing with Custom NER Training (spaCy)](https://www.youtube.com/watch?v=HJy11kOlgvk)
