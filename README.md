@@ -9,10 +9,6 @@ resumes** against one job description with a ranked comparison table.
 
 **Live demo:** [ATS Resume Scorer App](https://ats-resume-scorer-shivampanday.streamlit.app/)
 
-**Video walkthroughs:**
-- [ATS Score Calculator and Resume Prediction using NLP](https://www.youtube.com/watch?v=EfwQTRSCS3k)
-- [CV and Resume Parsing with Custom NER Training (spaCy)](https://www.youtube.com/watch?v=HJy11kOlgvk)
-
 ---
 
 ## 🧠 What this project does
@@ -41,7 +37,7 @@ resumes** against one job description with a ranked comparison table.
 
 - **spaCy** — custom-trained NER for skill extraction, plus EntityRuler
 - **sentence-transformers** (`all-MiniLM-L6-v2`) — semantic embeddings, runs
-  fully local/free, no API key needed
+  fully local/free
 - **pdfplumber**, **python-docx** — resume file parsing
 - **scikit-learn** — cosine similarity
 - **Streamlit** — web app / deployment
@@ -102,20 +98,20 @@ ats-resume-scorer/
    score one resume in detail, or **Batch** mode to upload several resumes
    at once and get a ranked comparison table.
 
-## 🚀 Deploying for free (Streamlit Community Cloud)
+## 🚀 Deploying on Streamlit Community Cloud
 
-1. Run `python train_ner.py` locally first, so `models/skill_ner/` exists.
-2. Push this folder to a public GitHub repo — **including** the
+1. Ran `python train_ner.py` locally first, so `models/skill_ner/` exists.
+2. Pushed this folder to a public GitHub repo — **including** the
    `models/skill_ner/` folder (it's small, a few MB; fine to commit
    directly). Without it, the deployed app silently falls back to the less-
    accurate base model.
-3. Go to [share.streamlit.io](https://share.streamlit.io), sign in with
+3. Then went to [share.streamlit.io](https://share.streamlit.io), signed in with
    GitHub, click **New app**, select this repo, set main file to `app.py`,
    and deploy. Since the spaCy model wheel is already listed in
    `requirements.txt`, Streamlit Cloud installs it automatically like any
    other dependency — no extra config needed.
 
-## ✍️ Resume bullet (once deployed)
+## ✍️ Summary
 
 > Built an NLP-based ATS resume scorer with a custom-trained spaCy NER
 > model for skill extraction and Sentence-BERT semantic similarity,
