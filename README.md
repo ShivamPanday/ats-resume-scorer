@@ -67,10 +67,10 @@ ats-resume-scorer/
    # source venv/bin/activate   # Mac/Linux
    python -m pip install -r requirements.txt
    ```
-   This single command installs everything, **including** the spaCy English
+   This single command installed everything, **including** the spaCy English
    model — it's listed directly in `requirements.txt` as a wheel URL, so
    there's no separate `spacy download` step needed. (If it ever fails for
-   your setup, run `python -m spacy download en_core_web_sm` manually as a
+   my setup, I will run `python -m spacy download en_core_web_sm` manually as a
    fallback.)
 
 2. **Train the custom skill-NER model (recommended, one-time):**
@@ -78,15 +78,15 @@ ats-resume-scorer/
    python train_ner.py
    ```
    Takes about a minute. This fine-tunes spaCy's NER on the auto-labeled
-   corpus and saves the result to `models/skill_ner/`. You'll see a loss
+   corpus and saves the result to `models/skill_ner/`. I saw a loss
    value printed every 5 iterations (should generally trend down) and a
    sanity-check test at the end showing skills detected in a new sentence.
 
-   **This step is optional but recommended** — if you skip it, the app
+   **This step is optional but recommended** — if anyone skip it, the app
    still works, falling back to the base spaCy model + EntityRuler
    (exact-match only, no generalization to novel phrasing).
 
-   To improve accuracy further, add more sentences to `training_corpus.py`
+   For improving accuracy further, added more sentences to `training_corpus.py`
    covering skills/phrasing relevant to your target roles, then re-run
    this script.
 
@@ -105,7 +105,7 @@ ats-resume-scorer/
    `models/skill_ner/` folder (it's small, a few MB; fine to commit
    directly). Without it, the deployed app silently falls back to the less-
    accurate base model.
-3. Then went to [share.streamlit.io](https://share.streamlit.io), signed in with
+3. Then, went to [share.streamlit.io](https://share.streamlit.io), signed in with
    GitHub, click **New app**, select this repo, set main file to `app.py`,
    and deploy. Since the spaCy model wheel is already listed in
    `requirements.txt`, Streamlit Cloud installs it automatically like any
